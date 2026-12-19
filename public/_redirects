@@ -1,0 +1,3 @@
+# Netlify: sirve la landing de Mako en /mako (sin barra final) sin redirigir.
+# Los archivos estáticos que existen (p. ej. /app-ads.txt) no se ven afectados.
+/mako    /mako/index.html    200
