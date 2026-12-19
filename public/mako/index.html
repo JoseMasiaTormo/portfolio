@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/png" href="/icono-mako.png" />
+    <link rel="apple-touch-icon" href="/icono-mako.png" />
+
+    <title>Mako | Cuenta tus calorías con IA</title>
+    <meta
+      name="description"
+      content="Escribe o dicta lo que has comido y Mako te calcula las calorías y macros al momento. Gratis y sin registro. Descárgala en Google Play."
+    />
+    <link rel="canonical" href="https://josemasia.es/mako" />
+
+    <!-- Open Graph (Instagram, WhatsApp, TikTok, X...) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mako" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:url" content="https://josemasia.es/mako" />
+    <meta property="og:title" content="Mako | Cuenta tus calorías con IA" />
+    <meta
+      property="og:description"
+      content="Escribe o dicta lo que has comido y Mako te calcula las calorías y macros al momento. Gratis y sin registro."
+    />
+    <meta property="og:image" content="https://josemasia.es/icono-mako.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="Logo de Mako" />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="preload" href="/mako/fonts/GlitchGoblin.ttf" as="font" type="font/ttf" crossorigin />
+
+    <style>
+      /* Fuente del portfolio: Glitch Goblin, SIL Open Font License (ver /mako/fonts/License.txt) */
+      @font-face {
+        font-family: "GlitchGoblin";
+        src: url("/mako/fonts/GlitchGoblin.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      :root {
+        --blue: #2563eb;
+        --amber: #f59e0b;
+        --pink: #db2777;
+        --text: #eaeaea;
+        --muted: #a3a3a3;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+        color: var(--text);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.5;
+        /* Mismo fondo de puntos que el portfolio */
+        background-color: #000;
+        background-image: radial-gradient(circle, rgba(255, 255, 255, 0.55) 1.5px, transparent 1.5px);
+        background-size: 40px 40px;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      main {
+        width: 100%;
+        max-width: 440px;
+        padding: 32px 24px 28px;
+        background: rgba(10, 10, 10, 0.92);
+        border: 1px solid rgba(37, 99, 235, 0.35);
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(37, 99, 235, 0.18),
+          0 0 48px rgba(219, 39, 119, 0.1);
+        text-align: center;
+      }
+
+      .brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+
+      .brand img {
+        width: 96px;
+        height: 96px;
+        border-radius: 22px;
+        background: #fff;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 18px rgba(37, 99, 235, 0.45),
+          0 0 36px rgba(219, 39, 119, 0.25);
+      }
+
+      .brand-name {
+        margin: 0;
+        font-family: "GlitchGoblin", sans-serif;
+        font-size: 2.5rem;
+        letter-spacing: 0.15em;
+        line-height: 1;
+        color: #fff;
+        text-shadow: 0 0 6px rgba(37, 99, 235, 0.6), 0 0 18px rgba(37, 99, 235, 0.4),
+          0 0 30px rgba(219, 39, 119, 0.25);
+      }
+
+      h1 {
+        margin: 0 0 14px;
+        font-family: "GlitchGoblin", sans-serif;
+        font-weight: normal;
+        font-size: 1.75rem;
+        line-height: 1.25;
+        letter-spacing: 0.04em;
+        color: #fff;
+      }
+
+      h1 .hl {
+        color: var(--amber);
+        text-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+      }
+
+      .lead {
+        margin: 0 0 22px;
+        font-size: 1.0625rem;
+        color: var(--text);
+      }
+
+      .features {
+        list-style: none;
+        margin: 0 0 28px;
+        padding: 0;
+        display: grid;
+        gap: 10px;
+        text-align: left;
+      }
+
+      .features li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        background: rgb(28, 28, 28);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-left: 3px solid var(--c);
+        border-radius: 10px;
+        font-size: 0.975rem;
+      }
+
+      .features li::before {
+        content: "";
+        flex: none;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--c);
+        box-shadow: 0 0 8px var(--c);
+      }
+
+      .features li:nth-child(1) {
+        --c: var(--blue);
+      }
+      .features li:nth-child(2) {
+        --c: var(--amber);
+      }
+      .features li:nth-child(3) {
+        --c: var(--pink);
+      }
+
+      .cta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+        min-height: 60px;
+        padding: 16px 20px;
+        border-radius: 14px;
+        background: var(--blue);
+        color: #fff;
+        font-size: 1.125rem;
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45), 0 0 26px rgba(219, 39, 119, 0.25);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .cta:hover,
+      .cta:focus-visible {
+        background: #1d4ed8;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(37, 99, 235, 0.55), 0 0 32px rgba(219, 39, 119, 0.4);
+      }
+
+      .cta:active {
+        transform: translateY(0);
+      }
+
+      .cta:focus-visible {
+        outline: 3px solid var(--amber);
+        outline-offset: 3px;
+      }
+
+      .cta svg {
+        flex: none;
+        width: 24px;
+        height: 24px;
+      }
+
+      .note {
+        margin: 14px 0 0;
+        font-size: 0.8125rem;
+        color: var(--muted);
+      }
+
+      footer {
+        margin-top: 22px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.8125rem;
+        letter-spacing: 0.1em;
+      }
+
+      footer a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+
+      footer a:hover,
+      footer a:focus-visible {
+        color: var(--pink);
+      }
+
+      /* Móviles: más compacto para que el botón se vea sin hacer scroll */
+      @media (max-width: 479px) {
+        body {
+          padding-left: 14px;
+          padding-right: 14px;
+        }
+        main {
+          padding: 24px 18px 22px;
+        }
+        .brand {
+          gap: 10px;
+          margin-bottom: 18px;
+        }
+        .brand img {
+          width: 76px;
+          height: 76px;
+          border-radius: 18px;
+        }
+        .brand-name {
+          font-size: 2.125rem;
+        }
+        h1 {
+          margin-bottom: 10px;
+        }
+        .lead {
+          margin-bottom: 18px;
+          font-size: 1rem;
+        }
+        .features {
+          gap: 8px;
+          margin-bottom: 22px;
+        }
+        .features li {
+          padding: 10px 12px;
+          font-size: 0.9375rem;
+        }
+        .cta {
+          gap: 10px;
+          padding: 14px 16px;
+          font-size: 1.0625rem;
+        }
+      }
+
+      @media (min-width: 480px) {
+        main {
+          padding: 40px 36px 32px;
+        }
+        h1 {
+          font-size: 2rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .cta {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="brand">
+        <img src="/icono-mako.png" alt="Logo de Mako" width="96" height="96" />
+        <p class="brand-name">MAKO</p>
+      </div>
+
+      <h1>Cuenta tus calorías <span class="hl">con IA</span></h1>
+
+      <p class="lead">
+        Escribe o dicta lo que has comido y Mako te calcula las calorías y macros al momento. Gratis y sin registro.
+      </p>
+
+      <ul class="features">
+        <li>Escanea el código de barras de tus productos</li>
+        <li>Objetivos, pasos, agua y rachas diarias</li>
+        <li>Tus datos se quedan en tu móvil</li>
+      </ul>
+
+      <a
+        id="play-link"
+        class="cta"
+        href="https://play.google.com/store/apps/details?id=es.josemasia.mako&amp;referrer=utm_source%3Dweb"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5Z" />
+        </svg>
+        <span>Descargar en Google&nbsp;Play</span>
+      </a>
+
+      <p class="note">Disponible para Android. Versión para iPhone próximamente.</p>
+    </main>
+
+    <footer>
+      <a href="/">josemasia.es</a>
+    </footer>
+
+    <script>
+      // Solo cambia el atributo href del enlace (la navegación la sigue haciendo el <a>).
+      // ?from=instagram -> utm_source%3Dinstagram ; sin ?from= o con valor no válido -> "web".
+      (function () {
+        var origen = "web";
+        try {
+          var from = new URLSearchParams(window.location.search).get("from");
+          if (from && /^[A-Za-z0-9_-]{1,50}$/.test(from)) origen = from;
+        } catch (e) {}
+        document.getElementById("play-link").href =
+          "https://play.google.com/store/apps/details?id=es.josemasia.mako&referrer=utm_source%3D" + origen;
+      })();
+    </script>
+  </body>
+</html>
